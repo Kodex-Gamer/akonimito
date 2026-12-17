@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <style>
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:#17171c;font-family:Arial;color:white;text-align:center}.wrap{width:min(430px,94vw)}
+    h1{font-size:22px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.card{aspect-ratio:1;border:3px solid #17171c;border-radius:10px;background:#ddd;cursor:pointer;font-size:30px}.card.open,.card.done{background:#ffd84d}.card.done{background:#72d4a2}.stats{display:flex;justify-content:space-between;margin:12px 4px}.stats b{color:#ffd84d}button{border:0;border-radius:8px;padding:10px 16px;background:#ff5a36;color:white;font-weight:bold;cursor:pointer}
+  </style>
+</head>
+<body>
+  <div class="wrap"><h1>YADDAŞ RƏNGLƏRİ</h1><div class="stats"><span>Hərəkət: <b id="moves">0</b></span><button id="reset">Yenilə</button></div><div class="grid" id="grid"></div></div>
+  <script>
+    const icons=["▲","●","◆","■","▲","●","◆","■","★","✚","★","✚","☀","☂","☀","☂"];let first=null,locked=false,moves=0;
+    function start(){moves=0;first=null;locked=false;document.getElementById("moves").textContent=0;const grid=document.getElementById("grid");grid.innerHTML="";icons.sort(()=>Math.random()-.5).forEach((icon,i)=>{const b=document.createElement("button");b.className="card";b.dataset.icon=icon;b.onclick=()=>openCard(b);grid.appendChild(b)})}
+    function openCard(card){if(locked||card.classList.contains("open")||card.classList.contains("done"))return;card.textContent=card.dataset.icon;card.classList.add("open");if(!first){first=card;return}moves++;document.getElementById("moves").textContent=moves;if(first.dataset.icon===card.dataset.icon){first.classList.replace("open","done");card.classList.replace("open","done");first=null;if(document.querySelectorAll(".done").length===16)setTimeout(()=>alert("Mükəmməl! "+moves+" hərəkət"),200)}else{locked=true;setTimeout(()=>{first.textContent="";card.textContent="";first.classList.remove("open");card.classList.remove("open");first=null;locked=false},650)}}
+    document.getElementById("reset").onclick=start;start();
+  </script>
+</body>
+</html>

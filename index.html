@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PixelZone - HTML Oyunlar</title>
+  <meta name="description" content="Sənə məxsus HTML oyun kataloqu">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="#" aria-label="PixelZone ana səhifə">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span>PIXEL<span>ZONE</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Əsas menyu">
+      <a class="active" href="#oyunlar">Oyunlar</a>
+      <a href="#haqqinda">Haqqında</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> YENİ OYUNLAR HƏR HƏFTƏ</p>
+        <h1 id="hero-title">OYUNUNU<br><em>SEÇ & OYNA</em></h1>
+        <p>Sadəcə brauzerdən oyna. Yükləmə yoxdur, limit yoxdur — yalnız oyun əyləncəsi.</p>
+        <a class="cta" href="#oyunlar">Bütün oyunlar <span>→</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orb orb-one"></div>
+        <div class="orb orb-two"></div>
+        <div class="controller">
+          <div class="controller-screen">
+            <div class="screen-grid"></div>
+            <div class="screen-character">▲</div>
+          </div>
+          <div class="dpad"><b></b><b></b><b></b><b></b></div>
+          <div class="buttons"><b>A</b><b>B</b></div>
+        </div>
+        <span class="spark spark-one">✦</span>
+        <span class="spark spark-two">✦</span>
+      </div>
+    </section>
+
+    <section class="catalog" id="oyunlar" aria-labelledby="catalog-title">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">OYUN KATALOQU</p>
+          <h2 id="catalog-title">Populyar oyunlar</h2>
+        </div>
+        <div class="filters" role="group" aria-label="Oyun kateqoriyaları">
+          <button class="filter active" data-filter="all">Hamısı</button>
+          <button class="filter" data-filter="arcade">Arcade</button>
+          <button class="filter" data-filter="zeka">Zəka</button>
+        </div>
+      </div>
+
+      <div class="game-grid">
+        <article class="game-card" data-category="arcade">
+          <div class="card-art art-snake">
+            <div class="snake-preview"><i></i><i></i><i></i><i></i><i></i></div>
+            <span class="tag">YENİ</span>
+          </div>
+          <div class="card-info">
+            <div><h3>Neon Snake</h3><p>Arcade · Yüksək sürət</p></div>
+            <button class="play-button" data-game="snake" aria-label="Neon Snake oyna">▶</button>
+          </div>
+        </article>
+
+        <article class="game-card" data-category="zeka">
+          <div class="card-art art-memory">
+            <div class="memory-preview"><i>▲</i><i>●</i><i>◆</i><i>■</i></div>
+          </div>
+          <div class="card-info">
+            <div><h3>Yaddaş Rəngləri</h3><p>Zəka · Nəzarət</p></div>
+            <button class="play-button" data-game="memory" aria-label="Yaddaş Rəngləri oyna">▶</button>
+          </div>
+        </article>
+
+        <article class="game-card" data-category="arcade">
+          <div class="card-art art-reaction">
+            <div class="reaction-preview"><span>Gözlə...</span></div>
+          </div>
+          <div class="card-info">
+            <div><h3>Refleks Testi</h3><p>Arcade · Sürət</p></div>
+            <button class="play-button" data-game="reaction" aria-label="Refleks Testi oyna">▶</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="about" id="haqqinda">
+      <p>ÖZ DÜNYANI YARAT</p>
+      <h2>Sadəcə oyun paylaş.</h2>
+    </section>
+  </main>
+
+  <div class="game-modal" id="gameModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-label="Oyun">
+      <div class="modal-header">
+        <strong id="modalTitle">Oyun</strong>
+        <button class="close-modal" data-close-modal aria-label="Bağla">×</button>
+      </div>
+      <iframe id="gameFrame" title="HTML oyunu" src="about:blank"></iframe>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

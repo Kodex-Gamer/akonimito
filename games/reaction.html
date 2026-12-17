@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <style>
+    *{box-sizing:border-box}body{margin:0;height:100vh;display:grid;place-items:center;background:#17171c;font-family:Arial}.area{width:min(600px,92vw);height:min(480px,76vh);display:grid;place-items:center;border:4px solid #ffd84d;border-radius:18px;background:#f1a15f;color:#17171c;text-align:center;cursor:pointer;user-select:none}.area.wait{background:#f45c46;color:white}.area.go{background:#72d4a2}h1{font-size:38px;margin:0}p{font-weight:bold}.best{position:fixed;top:18px;right:22px;color:white}
+  </style>
+</head>
+<body>
+  <div class="area" id="area"><div><h1 id="title">Başla</h1><p id="hint">Sahəyə kliklə və gözlə</p></div></div><div class="best">Ən yaxşı: <b id="best">-</b> ms</div>
+  <script>
+    const area=document.getElementById("area"),title=document.getElementById("title"),hint=document.getElementById("hint"),bestEl=document.getElementById("best");let state="idle",timer,start,best=Infinity;
+    area.onclick=()=>{if(state==="idle"){state="wait";area.className="area wait";title.textContent="Gözlə...";hint.textContent="Yaşıl olanda kliklə";timer=setTimeout(()=>{state="go";area.className="area go";title.textContent="İndi kliklə!";hint.textContent="Tez!";start=performance.now()},1200+Math.random()*2200)}else if(state==="wait"){clearTimeout(timer);state="idle";area.className="area";title.textContent="Cox tez!";hint.textContent="Yenə cəhd et"}else if(state==="go"){const ms=Math.round(performance.now()-start);if(ms<best){best=ms;bestEl.textContent=ms}state="idle";area.className="area";title.textContent=ms+" ms";hint.textContent="Yenidən sınamaq üçün kliklə"}}
+  </script>
+</body>
+</html>
