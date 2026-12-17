@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kod Yaz - Akonimito</title>
+  <meta name="description" content="HTML, CSS və JavaScript kodunu yaz, önizlə və paylaş.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="editor-body">
+  <header class="nav editor-nav">
+    <a class="brand" href="index.html" aria-label="Akonimito ana səhifə">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span>AKONI<span>MITO</span></span>
+    </a>
+    <div class="editor-actions">
+      <button id="templateButton" type="button"><span>Şablon</span></button>
+      <button id="runButton" class="primary" type="button"><span>▶ İcra et</span></button>
+      <button id="shareButton" class="success" type="button"><span>Paylaş</span></button>
+    </div>
+  </header>
+
+  <main class="editor-shell">
+    <div class="code-pane">
+      <section class="code-section html">
+        <div class="code-label"><i class="code-dot"></i>HTML</div>
+        <textarea id="htmlCode" spellcheck="false" aria-label="HTML kodu"></textarea>
+      </section>
+      <section class="code-section css">
+        <div class="code-label"><i class="code-dot"></i>CSS</div>
+        <textarea id="cssCode" spellcheck="false" aria-label="CSS kodu"></textarea>
+      </section>
+      <section class="code-section js">
+        <div class="code-label"><i class="code-dot"></i>JavaScript</div>
+        <textarea id="jsCode" spellcheck="false" aria-label="JavaScript kodu"></textarea>
+      </section>
+    </div>
+    <section class="preview-pane" aria-label="Canlı önizləmə">
+      <div class="preview-toolbar">
+        <span>Önizləmə</span>
+        <span class="status">● Canlı</span>
+      </div>
+      <iframe id="previewFrame" title="Kod önizləməsi" sandbox="allow-scripts allow-modals"></iframe>
+    </section>
+  </main>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="editor.js"></script>
+</body>
+</html>
